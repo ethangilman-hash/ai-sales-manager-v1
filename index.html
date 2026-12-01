@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" id="vpMeta" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Indulge CRM — Sign in</title>
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD0UlEQVR42uVW32tcRRg93zdzf+3d3WySTXbNxraRJm1NKwmNtha7JVoVf4Hoi6IPBV9s1RetEURF0H/AFx80go9CwTefBEVQkCRSqFgKNRYTE9u6ifmxu9ns3jufD9cuUbKbTfIkfm8zc2fOnDlnzlzg/1UeWTGytjWFW/yOQACS5CTZrTd3C2AR61sfROv55LTBqTejskntEMCGHtDpjfuNkY6zU4ckoIv9Xm4DwA04cWNkKkk1zbEkOQKJZrtkJShiQAQSYEClV2QdgEC2BxCtWJTaYZ0BoIgBOFAJ/vuIDCTFbpfyC6bEIGn9iKKlQwiA6XBh0MoSKBQBYJOOGER4R3XvollrrvkmAPW9KPCyqSjwoM6EMJHsbeQACMUwaMTOXQ5uEhCNtgpwl85upHI5uDHq9EU9GtxOHoAAZtjqAaRgSgRSoBEr1ypAUaqPOAcAGAiBLtZ+v0fv6WI/8lXEAMCjzoGp6hyDDORhZ+BPU2kV4JdwcUHKZ7yjBqJBq1KZDgun7D4CYmwl2QOQU8kT9t6LwbyBPOneWYOZDhdaBdDgiersilRe8U/UYBj0dfXaGW9EAAucUh6Ah+yBS7Xri2Zt1L7jiM5+uX5VNTDkJr0BjAZ/XvnJhX7Vv89ALgXzQ9Zt/aqzKiGDFHjMz1+o/Lhfdb4TP/1h+XsCNboHm99ygSjQt7VfX4wdu123f1O9luFETiWLUs2qxIIpj7r7P1mbvND+3GsrX1wNCwpsGgA08S8JJE7uROe590tf3TClz1LPfrr2Q4LsPu74OSgk2J0Kfvug9J0GB41t2jwICcAelbqReevdxAN3W73dHO9gb1BnXo/nJ9MvE6BAtOP0JxCDcip53s8nbrmzXs97QyftfU1ibuuKjPFCbOSwzgKIk3M2dnwsnh9Q6ag5Fj/lkG7+NjSL6xDGJe2RdSW4qUBPu4M1hG/6o+NtT3VwrCjr18PVvZwSCG8rizaq75AKxAQwmtRZ/xiDJmozw1Yuw3EGVSTwtnpBdaMBAQhYNVWHVJKcolQ/Lk+Np54Jzfr42uRMuGQg7ewVpLQxH3eiwWPuwSfcQwBsqJP2vsfdgx0cA3BId5+LHd+VyNFkh/R5Px8Zpl79Kv1e4sFe1RY5rakVt3AqAIqR9ZJ/r0/2RG3WiPTrdDf7H5UnZsKlJiGxhQZ1JTSoJNWiWZ+T5YWwrInnwmWP9Ey4tPM7/C+Cafbfjt+/sf+NeL5HJVr5QVJbDZMAw7rnSvjHvFm1oBRYgKLUuik+a5ZV4+e+VQYEGrJ6FJj+abAjOkvYjYH+K/UXIKk5ExlIFjoAAAAASUVORK5CYII=">
+<link rel="shortcut icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAD0UlEQVR42uVW32tcRRg93zdzf+3d3WySTXbNxraRJm1NKwmNtha7JVoVf4Hoi6IPBV9s1RetEURF0H/AFx80go9CwTefBEVQkCRSqFgKNRYTE9u6ifmxu9ns3jufD9cuUbKbTfIkfm8zc2fOnDlnzlzg/1UeWTGytjWFW/yOQACS5CTZrTd3C2AR61sfROv55LTBqTejskntEMCGHtDpjfuNkY6zU4ckoIv9Xm4DwA04cWNkKkk1zbEkOQKJZrtkJShiQAQSYEClV2QdgEC2BxCtWJTaYZ0BoIgBOFAJ/vuIDCTFbpfyC6bEIGn9iKKlQwiA6XBh0MoSKBQBYJOOGER4R3XvollrrvkmAPW9KPCyqSjwoM6EMJHsbeQACMUwaMTOXQ5uEhCNtgpwl85upHI5uDHq9EU9GtxOHoAAZtjqAaRgSgRSoBEr1ypAUaqPOAcAGAiBLtZ+v0fv6WI/8lXEAMCjzoGp6hyDDORhZ+BPU2kV4JdwcUHKZ7yjBqJBq1KZDgun7D4CYmwl2QOQU8kT9t6LwbyBPOneWYOZDhdaBdDgiersilRe8U/UYBj0dfXaGW9EAAucUh6Ah+yBS7Xri2Zt1L7jiM5+uX5VNTDkJr0BjAZ/XvnJhX7Vv89ALgXzQ9Zt/aqzKiGDFHjMz1+o/Lhfdb4TP/1h+XsCNboHm99ygSjQt7VfX4wdu123f1O9luFETiWLUs2qxIIpj7r7P1mbvND+3GsrX1wNCwpsGgA08S8JJE7uROe590tf3TClz1LPfrr2Q4LsPu74OSgk2J0Kfvug9J0GB41t2jwICcAelbqReevdxAN3W73dHO9gb1BnXo/nJ9MvE6BAtOP0JxCDcip53s8nbrmzXs97QyftfU1ibuuKjPFCbOSwzgKIk3M2dnwsnh9Q6ag5Fj/lkG7+NjSL6xDGJe2RdSW4qUBPu4M1hG/6o+NtT3VwrCjr18PVvZwSCG8rizaq75AKxAQwmtRZ/xiDJmozw1Yuw3EGVSTwtnpBdaMBAQhYNVWHVJKcolQ/Lk+Np54Jzfr42uRMuGQg7ewVpLQxH3eiwWPuwSfcQwBsqJP2vsfdgx0cA3BId5+LHd+VyNFkh/R5Px8Zpl79Kv1e4sFe1RY5rakVt3AqAIqR9ZJ/r0/2RG3WiPTrdDf7H5UnZsKlJiGxhQZ1JTSoJNWiWZ+T5YWwrInnwmWP9Ey4tPM7/C+Cafbfjt+/sf+NeL5HJVr5QVJbDZMAw7rnSvjHvFm1oBRYgKLUuik+a5ZV4+e+VQYEGrJ6FJj+abAjOkvYjYH+K/UXIKk5ExlIFjoAAAAASUVORK5CYII=">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="CRM">
+<style>
+:root{--bg:#f3f4f6;--panel:#fff;--text:#27282a;--muted:#76797f;--primary:#0172f0;--navy:#1e164b;--border:#e8e9ee;--sh:0 3px 12px 1px rgb(38 38 38 / 10%)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;background:var(--bg);font-family:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--text);padding:20px}
+.card{width:min(400px,100%);background:var(--panel);border:1px solid var(--border);border-radius:12px;box-shadow:var(--sh);padding:28px 24px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.mk{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#00bbc8,var(--primary));display:grid;place-items:center;color:#fff;font-weight:700;font-size:13px}
+h1{margin:0;font-size:18px;font-weight:600} .sub{color:var(--muted);font-size:13px;margin:6px 0 18px;line-height:1.45}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 6px}
+input[type=password],input[type=text],input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:16px;font-family:inherit;margin-bottom:12px;background:#fff;color:inherit}
+input:focus{outline:2px solid rgba(1,114,240,.35);border-color:var(--primary)}
+.row{display:flex;align-items:center;gap:8px;margin:2px 0 16px;font-size:13px;color:var(--muted)}
+.row label{margin:0;font-weight:500;font-size:13px}
+button{width:100%;background:var(--primary);color:#fff;border:0;border-radius:8px;padding:12px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+button:disabled{opacity:.6;cursor:wait}
+.err{color:#e4002b;font-size:13px;margin-top:10px;min-height:1.2em}
+.foot{margin-top:16px;font-size:11.5px;color:var(--muted);line-height:1.45}
+/* P23 additions (forgot / set password), same blue look as the sign-in card */
+html,body{max-width:100%;overflow-x:hidden}
+body{padding:max(20px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+input,select,textarea{font-size:16px}
+h2{margin:0 0 4px;font-size:16px;font-weight:600}
+#vForgot input[type=email],#vSet input[type=email]{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font-size:16px;font-family:inherit;margin-bottom:12px;background:#fff;color:inherit}
+input[readonly]{background:#f6f7f9;color:var(--muted);cursor:not-allowed}
+.lblrow{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lblrow label{margin-bottom:6px}
+a{color:var(--primary);font-size:13px;font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.ok{background:#eaf7f0;color:#1d7a4f;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.45;margin:0 0 14px}
+.back{display:block;text-align:center;margin-top:14px}
+[hidden]{display:none!important}
+/* Oct 31 2026: show / hide password (eye) inside the sign-in password field */
+.pwwrap{position:relative;margin-bottom:12px}
+.pwwrap input{margin-bottom:0;padding-right:46px}
+button.pweye{position:absolute;top:0;right:0;bottom:0;width:44px;padding:0;margin:0;background:transparent;color:var(--muted);border:0;border-radius:0 8px 8px 0;display:flex;align-items:center;justify-content:center;cursor:pointer}
+button.pweye:hover{color:var(--text)}
+button.pweye:focus-visible{outline:2px solid rgba(1,114,240,.6);outline-offset:-3px}
+button.pweye svg{width:20px;height:20px;pointer-events:none}
+.pweye .eo{display:none}.pweye[aria-pressed=true] .ec{display:none}.pweye[aria-pressed=true] .eo{display:block}
+.recon{color:var(--muted);font-size:13px;margin-top:10px}
+</style></head><body>
+<div class="card">
+  <div class="brand"><div class="mk">IC</div><h1>Indulge CRM <span style="color:var(--muted);font-size:12px;font-weight:500">v1.1</span></h1></div>
+
+  <section id="vSignin">
+  <p class="sub">Sign in with your own Indulge CRM account to open customer and sales data.</p>
+  <form id="f" autocomplete="on">
+    <label for="un">Email</label>
+    <input id="un" name="email" type="email" required autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com">
+    <div class="row"><input type="checkbox" id="legacy"><label for="legacy">Use my legacy username if I haven’t been assigned an email yet</label></div>
+    <div class="lblrow"><label for="pw">Password</label><a href="#forgot" id="forgotLink">Forgot password?</a></div>
+    <div class="pwwrap"><input id="pw" name="password" type="password" required autocomplete="current-password" placeholder="Password">
+    <button type="button" class="pweye" id="pwEye" aria-controls="pw" aria-pressed="false" aria-label="Show password" title="Show password"><svg class="ec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="eo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.9 10.9 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.9 8.4 2 12 2 12s3.6 7 10 7a10.6 10.6 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+    <div class="row"><input type="checkbox" id="rem" checked><label for="rem">Keep me signed in for 14 days on this device</label></div>
+    <button class="primary" id="go" type="submit">Sign in</button>
+    <div class="err" id="err" role="alert"></div>
+  </form>
+  <p class="foot">Each person has their own login. The page is AES-256-GCM encrypted; the key is released only to a signed-in account. Ask your admin for an account.</p>
+  </section>
+
+  <section id="vForgot" hidden>
+  <h2>Reset your password</h2>
+  <p class="sub">Enter the email you sign in with. We’ll email you a link to choose a new password.</p>
+  <form id="ff">
+    <div class="ok" id="fOk" role="status" hidden></div>
+    <label for="fEmail">Email</label>
+    <input id="fEmail" type="email" required autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="you@example.com">
+    <button class="primary" id="fGo" type="submit">Send reset link</button>
+    <div class="err" id="fErr" role="alert"></div>
+  </form>
+  <a href="#" class="back" data-back>Back to sign in</a>
+  </section>
+
+  <section id="vSet" hidden>
+  <h2 id="sTitle">Choose a new password</h2>
+  <p class="sub" id="sSub">Use at least 10 characters. You’ll sign in again on every device afterwards.</p>
+  <form id="sf" autocomplete="on" novalidate>
+    <div class="ok" id="sOk" role="status" hidden></div>
+    <div id="sEmailWrap" hidden><label for="sEmail">Email</label>
+    <input id="sEmail" name="email" type="email" readonly aria-readonly="true" autocomplete="username"></div>
+    <label for="sPw">New password</label>
+    <input id="sPw" type="password" required minlength="10" maxlength="200" autocomplete="new-password" placeholder="At least 10 characters">
+    <label for="sPw2">Confirm new password</label>
+    <input id="sPw2" type="password" required minlength="10" maxlength="200" autocomplete="new-password" placeholder="Type it again">
+    <div class="row"><input type="checkbox" id="sShow"><label for="sShow">Show passwords</label></div>
+    <div class="row" id="sRemRow" hidden><input type="checkbox" id="sRem" checked><label for="sRem">Keep me signed in for 14 days on this device</label></div>
+    <button class="primary" id="sGo" type="submit">Save password</button>
+    <div class="err" id="sErr" role="alert"></div>
+  </form>
+  <a href="#" class="back" data-back>Back to sign in</a>
+  </section>
+</div>
+<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-1f239b93daf59399269fa97d.bin","data":"c/data-8fb57f46970e700ef2aed076.bin","as":1257167,"ds":1935528,"upd":"2026-12-01T13:46:12Z"}</script>
+<script>
+(function(){
+  var P=JSON.parse(document.getElementById('payload').textContent);
+  var API='https://crm-sync.ethangilman.workers.dev',TK='asmCrmSyncToken',RK='asmCrmSyncRep',XK='asmCrmSyncExp';
+  try{localStorage.removeItem('asmUnlockV11');}catch(x){}
+  /* Nov 27 2026 (slow connections): split publish. P.split=1 means the CRM is two encrypted files next to this small
+     sign-in page: P.app (the app; its name changes only when the code changes) and P.data (the data; new every pull).
+     Both start downloading while you sign in. A service worker (sw.js) keeps them, still encrypted, so the next open
+     downloads nothing; the page key is kept on this device only as a non-extractable CryptoKey (IndexedDB) so a slow or
+     offline sign-in check can open the last copy. Signing out (or a 401) wipes both. */
+  var SPLIT=!!(P&&P.split&&P.app&&P.data),MARK='/*__'+'DATA__*/',OFF_DB='crm-offline',OFF_CACHES=['crm-files-v1','crm-shell-v1'],QUICK_MS=2500;
+  var INFO_JS="/* Nov 27 2026 (slow connections). Added to the CRM page by the sign-in shell when the page came from the split publish\n   (encrypt_page.py). Shows \"Updated <time>\" in the corner, checks for newer data in the background (and saves it, still\n   encrypted, through sw.js), re-checks the sign-in when the page was opened from the saved copy, and wipes the saved\n   copy and key as soon as this device is signed out. ES5 only; no app code depends on it. */\n(function(){\n  if(window.crmInfoOn)return;window.crmInfoOn=1;\n  var B=window.CRM_BUILD||{},TK='asmCrmSyncToken',XK='asmCrmSyncExp',RK='asmCrmSyncRep',DB='crm-offline',CN=['crm-files-v1','crm-shell-v1'];\n  var el=null,ready=false,checking=false,lastCheck=0,wiped=false;\n  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(x){return null;}}\n  function wipe(){if(wiped)return;wiped=true;try{if(window.caches)CN.forEach(function(n){caches.delete(n);});}catch(x){}try{indexedDB.deleteDatabase(DB);}catch(x){}}\n  function fmt(s){var d=new Date(s);if(!s||isNaN(d.getTime()))return '';var same=d.toDateString()===new Date().toDateString();\n    try{return (same?'':d.toLocaleDateString([],{month:'short',day:'numeric'})+', ')+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});}catch(x){return d.toLocaleString();}}\n  function paint(){\n    if(!document.body)return;\n    if(!el){el=document.createElement('button');el.type='button';el.id='crmUpd';el.setAttribute('aria-live','polite');\n      el.style.cssText='position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom, 0px));z-index:2147483000;font:600 11px/1.2 -apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,sans-serif;padding:4px 9px;border-radius:999px;border:1px solid rgba(0,0,0,.12);box-shadow:0 1px 4px rgba(0,0,0,.12);cursor:pointer;max-width:72vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:.92';\n      el.onclick=function(){if(ready)location.reload();else check(true);};document.body.appendChild(el);}\n    var t=fmt(B.upd);\n    el.textContent=ready?'New data ready \u00b7 tap to refresh':checking?'Checking for new data\u2026':'Updated '+(t||'\u2014')+(B.offline?' \u00b7 saved copy':'');\n    el.title=ready?'A newer CRM build is saved on this device. Tap to open it.':'When this CRM data was built. Tap to check for newer data.';\n    el.style.background=ready?'#0172f0':'rgba(255,255,255,.94)';el.style.color=ready?'#fff':'#55585e';\n    place();show();\n  }\n  /* full label for 10 s after open / any change, then it steps aside (it floats over the page) unless it has news:\n     saved copy or new data ready stay on screen; it comes back when the tab is reopened or the page is scrolled to the top */\n  var hideT=0;\n  function show(){if(!el)return;el.style.display='';clearTimeout(hideT);hideT=setTimeout(function(){if(el&&!ready&&!checking&&!B.offline)el.style.display='none';},10000);}\n  window.addEventListener('scroll',function(){if((window.scrollY||0)<30&&el&&el.style.display==='none')show();},{passive:true});\n  /* sit just above a fixed bottom bar (the phone tab bar) instead of covering its first tab */\n  function place(){try{if(!el)return;el.style.visibility='hidden';var n=document.elementFromPoint(12,window.innerHeight-4),top=0;\n    while(n&&n!==document.body&&n!==document.documentElement){var cs=window.getComputedStyle(n);if(cs.position==='fixed'||cs.position==='sticky'){top=n.getBoundingClientRect().top;break;}n=n.parentNode;}\n    el.style.visibility='';el.style.bottom=top>0&&top<window.innerHeight?(window.innerHeight-top+6)+'px':'calc(8px + env(safe-area-inset-bottom, 0px))';}catch(x){if(el)el.style.visibility='';}}\n  window.addEventListener('resize',function(){place();});\n  document.addEventListener('click',function(){setTimeout(place,300);},true);\n  function manifestOf(txt){var m=/<script id=\"payload\" type=\"application\\/json\">([\\s\\S]*?)<\\/script>/.exec(txt||'');if(!m)return null;try{return JSON.parse(m[1]);}catch(x){return null;}}\n  function same(u,v){return String(u||'')===String(v||'');}\n  function check(manual){\n    if(checking||ready)return;if(!manual&&typeof navigator.onLine==='boolean'&&!navigator.onLine)return;\n    checking=true;lastCheck=Date.now();if(manual)paint();\n    var base=location.pathname.replace(/index\\.html$/,'');\n    fetch(base+'?crm_fresh='+Date.now(),{cache:'no-store',credentials:'same-origin'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})\n      .then(function(txt){var M=manifestOf(txt);if(!M)return;\n        if(!M.split){ready=true;return;}\n        if(same(M.app,B.app)&&same(M.data,B.data))return;\n        return Promise.all([M.app,M.data].map(function(u){return fetch(u).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();});}))\n          .then(function(){ready=true;});})\n      .catch(function(){}).then(function(){checking=false;paint();});\n  }\n  /* drop saved files that no build on this page uses any more (the next build's files are kept once fetched) */\n  function prune(){try{if(!window.caches)return;caches.open('crm-files-v1').then(function(c){return c.keys().then(function(ks){ks.forEach(function(rq){var p='';try{p=new URL(rq.url).pathname;}catch(x){return;}\n    if(/\\/c\\/(app|data)-[A-Za-z0-9_-]+\\.bin$/.test(p)&&!(B.app&&p.slice(-String(B.app).length)===B.app)&&!(B.data&&p.slice(-String(B.data).length)===B.data))c.delete(rq);});});}).catch(function(){});}catch(x){}}\n  /* opened from the saved copy: confirm the session now; a 401 signs this device out and wipes the copy */\n  function reverify(){var t=ls(TK);if(!t||!B.auth)return;\n    fetch(B.auth+'/auth/page-key',{headers:{Authorization:'Bearer '+t},cache:'no-store',referrerPolicy:'no-referrer'}).then(function(r){\n      if(r.status===401){if(ls(TK)===t){ls(TK,null);ls(XK,null);ls(RK,null);}wipe();location.reload();return;}\n      if(!r.ok)return;return r.json().then(function(j){if(j&&j.token&&ls(TK)===t)ls(TK,j.token);if(j&&j.expires_at)ls(XK,String(j.expires_at));B.offline=false;paint();});\n    }).catch(function(){window.addEventListener('online',function once(){window.removeEventListener('online',once);reverify();});});}\n  /* make sure this build's two files are in the saved copy (the first open ran before sw.js was installed) */\n  function keep(){try{if(!window.caches||!navigator.serviceWorker||!B.app||!B.data)return;caches.open('crm-files-v1').then(function(c){\n    [B.app,B.data].forEach(function(rel){var u=new URL(rel,location.href).pathname;c.match(u).then(function(hit){if(!hit)return fetch(rel).then(function(r){if(r.ok&&r.status===200)return c.put(u,r);});}).catch(function(){});});}).catch(function(){});}catch(x){}}\n  paint();prune();setTimeout(keep,1500);\n  if(B.offline)reverify();\n  setTimeout(function(){check(false);},4000);\n  setInterval(function(){if(!document.hidden)check(false);},10*60000);\n  document.addEventListener('visibilitychange',function(){if(!document.hidden)show();if(!document.hidden&&Date.now()-lastCheck>2*60000)check(false);});\n  setInterval(function(){if(!ls(TK))wipe();},4000);\n})();\n";
+  function wipeOffline(){var w=[];try{if(window.caches)OFF_CACHES.forEach(function(n){w.push(caches.delete(n).catch(function(){}));});}catch(x){}
+    try{indexedDB.deleteDatabase(OFF_DB);}catch(x){}return Promise.all(w);}
+  function idb(){return new Promise(function(res,rej){var r=indexedDB.open(OFF_DB,1);r.onupgradeneeded=function(){r.result.createObjectStore('k');};r.onsuccess=function(){var db=r.result;/* let a wipe (deleteDatabase) finish right away instead of waiting for this page to close */db.onversionchange=function(){db.close();};res(db);};r.onerror=function(){rej(r.error);};});}
+  function keyGet(){return idb().then(function(db){return new Promise(function(res){var q=db.transaction('k').objectStore('k').get('page');q.onsuccess=function(){res(q.result||null);db.close();};q.onerror=function(){res(null);db.close();};});}).catch(function(){return null;});}
+  function keyPut(ck,exp){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('k','readwrite');tx.objectStore('k').put({k:ck,exp:exp||0,at:Date.now()},'page');tx.oncomplete=function(){res(true);db.close();};tx.onerror=function(){res(false);db.close();};});}).catch(function(){return false;});}
+  function keyDrop(){try{indexedDB.deleteDatabase(OFF_DB);}catch(x){}}
+  /* signed out: '?s=0' tells sw.js not to save the files (they are saved only once someone is signed in) */
+  function fetchBin(u){return fetch(ls(TK)?u:u+'?s=0').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(b){return new Uint8Array(b);});}
+  var BINS=null;
+  function bins(){if(!BINS){BINS=Promise.all([fetchBin(P.app),fetchBin(P.data)]);BINS.catch(function(){BINS=null;});}return BINS;}
+  if(SPLIT){
+    try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});}catch(x){}
+    /* signed out on this device: nothing of the last session stays (key + saved files), then fetch the public encrypted files */
+    (ls(TK)?Promise.resolve():wipeOffline()).then(function(){bins().catch(function(){});});
+  }
+  function $(id){return document.getElementById(id);}
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(x){return null;}}
+  function b64(s){var bin=atob(s),u=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u;}
+  /* Gzip inflate for the sign-in shell (browsers without DecompressionStream, including older Safari).
+   The raw-deflate inflater is tiny-inflate, MIT License, Copyright (c) 2015-present Devon Govett.
+   Permission is hereby granted, free of charge, to any person obtaining a copy of this software and
+   associated documentation files (the "Software"), to deal in the Software without restriction,
+   including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense,
+   and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+   subject to the following conditions:
+   The above copyright notice and this permission notice shall be included in all copies or substantial
+   portions of the Software.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+   LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+   IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+   WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+   SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+   jsGunzip() strips a standard gzip wrapper (Python gzip.compress) and checks the CRC. */
+var TINF_OK = 0;
+var TINF_DATA_ERROR = -3;
+
+function Tree() {
+  this.table = new Uint16Array(16);   /* table of code length counts */
+  this.trans = new Uint16Array(288);  /* code -> symbol translation table */
+}
+
+function Data(source, dest) {
+  this.source = source;
+  this.sourceIndex = 0;
+  this.tag = 0;
+  this.bitcount = 0;
+  
+  this.dest = dest;
+  this.destLen = 0;
+  
+  this.ltree = new Tree();  /* dynamic length/symbol tree */
+  this.dtree = new Tree();  /* dynamic distance tree */
+}
+
+/* --------------------------------------------------- *
+ * -- uninitialized global data (static structures) -- *
+ * --------------------------------------------------- */
+
+var sltree = new Tree();
+var sdtree = new Tree();
+
+/* extra bits and base tables for length codes */
+var length_bits = new Uint8Array(30);
+var length_base = new Uint16Array(30);
+
+/* extra bits and base tables for distance codes */
+var dist_bits = new Uint8Array(30);
+var dist_base = new Uint16Array(30);
+
+/* special ordering of code length codes */
+var clcidx = new Uint8Array([
+  16, 17, 18, 0, 8, 7, 9, 6,
+  10, 5, 11, 4, 12, 3, 13, 2,
+  14, 1, 15
+]);
+
+/* used by tinf_decode_trees, avoids allocations every call */
+var code_tree = new Tree();
+var lengths = new Uint8Array(288 + 32);
+
+/* ----------------------- *
+ * -- utility functions -- *
+ * ----------------------- */
+
+/* build extra bits and base tables */
+function tinf_build_bits_base(bits, base, delta, first) {
+  var i, sum;
+
+  /* build bits table */
+  for (i = 0; i < delta; ++i) bits[i] = 0;
+  for (i = 0; i < 30 - delta; ++i) bits[i + delta] = i / delta | 0;
+
+  /* build base table */
+  for (sum = first, i = 0; i < 30; ++i) {
+    base[i] = sum;
+    sum += 1 << bits[i];
+  }
+}
+
+/* build the fixed huffman trees */
+function tinf_build_fixed_trees(lt, dt) {
+  var i;
+
+  /* build fixed length tree */
+  for (i = 0; i < 7; ++i) lt.table[i] = 0;
+
+  lt.table[7] = 24;
+  lt.table[8] = 152;
+  lt.table[9] = 112;
+
+  for (i = 0; i < 24; ++i) lt.trans[i] = 256 + i;
+  for (i = 0; i < 144; ++i) lt.trans[24 + i] = i;
+  for (i = 0; i < 8; ++i) lt.trans[24 + 144 + i] = 280 + i;
+  for (i = 0; i < 112; ++i) lt.trans[24 + 144 + 8 + i] = 144 + i;
+
+  /* build fixed distance tree */
+  for (i = 0; i < 5; ++i) dt.table[i] = 0;
+
+  dt.table[5] = 32;
+
+  for (i = 0; i < 32; ++i) dt.trans[i] = i;
+}
+
+/* given an array of code lengths, build a tree */
+var offs = new Uint16Array(16);
+
+function tinf_build_tree(t, lengths, off, num) {
+  var i, sum;
+
+  /* clear code length count table */
+  for (i = 0; i < 16; ++i) t.table[i] = 0;
+
+  /* scan symbol lengths, and sum code length counts */
+  for (i = 0; i < num; ++i) t.table[lengths[off + i]]++;
+
+  t.table[0] = 0;
+
+  /* compute offset table for distribution sort */
+  for (sum = 0, i = 0; i < 16; ++i) {
+    offs[i] = sum;
+    sum += t.table[i];
+  }
+
+  /* create code->symbol translation table (symbols sorted by code) */
+  for (i = 0; i < num; ++i) {
+    if (lengths[off + i]) t.trans[offs[lengths[off + i]]++] = i;
+  }
+}
+
+/* ---------------------- *
+ * -- decode functions -- *
+ * ---------------------- */
+
+/* get one bit from source stream */
+function tinf_getbit(d) {
+  /* check if tag is empty */
+  if (!d.bitcount--) {
+    /* load next tag */
+    d.tag = d.source[d.sourceIndex++];
+    d.bitcount = 7;
+  }
+
+  /* shift bit out of tag */
+  var bit = d.tag & 1;
+  d.tag >>>= 1;
+
+  return bit;
+}
+
+/* read a num bit value from a stream and add base */
+function tinf_read_bits(d, num, base) {
+  if (!num)
+    return base;
+
+  while (d.bitcount < 24) {
+    d.tag |= d.source[d.sourceIndex++] << d.bitcount;
+    d.bitcount += 8;
+  }
+
+  var val = d.tag & (0xffff >>> (16 - num));
+  d.tag >>>= num;
+  d.bitcount -= num;
+  return val + base;
+}
+
+/* given a data stream and a tree, decode a symbol */
+function tinf_decode_symbol(d, t) {
+  while (d.bitcount < 24) {
+    d.tag |= d.source[d.sourceIndex++] << d.bitcount;
+    d.bitcount += 8;
+  }
+  
+  var sum = 0, cur = 0, len = 0;
+  var tag = d.tag;
+
+  /* get more bits while code value is above sum */
+  do {
+    cur = 2 * cur + (tag & 1);
+    tag >>>= 1;
+    ++len;
+
+    sum += t.table[len];
+    cur -= t.table[len];
+  } while (cur >= 0);
+  
+  d.tag = tag;
+  d.bitcount -= len;
+
+  return t.trans[sum + cur];
+}
+
+/* given a data stream, decode dynamic trees from it */
+function tinf_decode_trees(d, lt, dt) {
+  var hlit, hdist, hclen;
+  var i, num, length;
+
+  /* get 5 bits HLIT (257-286) */
+  hlit = tinf_read_bits(d, 5, 257);
+
+  /* get 5 bits HDIST (1-32) */
+  hdist = tinf_read_bits(d, 5, 1);
+
+  /* get 4 bits HCLEN (4-19) */
+  hclen = tinf_read_bits(d, 4, 4);
+
+  for (i = 0; i < 19; ++i) lengths[i] = 0;
+
+  /* read code lengths for code length alphabet */
+  for (i = 0; i < hclen; ++i) {
+    /* get 3 bits code length (0-7) */
+    var clen = tinf_read_bits(d, 3, 0);
+    lengths[clcidx[i]] = clen;
+  }
+
+  /* build code length tree */
+  tinf_build_tree(code_tree, lengths, 0, 19);
+
+  /* decode code lengths for the dynamic trees */
+  for (num = 0; num < hlit + hdist;) {
+    var sym = tinf_decode_symbol(d, code_tree);
+
+    switch (sym) {
+      case 16:
+        /* copy previous code length 3-6 times (read 2 bits) */
+        var prev = lengths[num - 1];
+        for (length = tinf_read_bits(d, 2, 3); length; --length) {
+          lengths[num++] = prev;
+        }
+        break;
+      case 17:
+        /* repeat code length 0 for 3-10 times (read 3 bits) */
+        for (length = tinf_read_bits(d, 3, 3); length; --length) {
+          lengths[num++] = 0;
+        }
+        break;
+      case 18:
+        /* repeat code length 0 for 11-138 times (read 7 bits) */
+        for (length = tinf_read_bits(d, 7, 11); length; --length) {
+          lengths[num++] = 0;
+        }
+        break;
+      default:
+        /* values 0-15 represent the actual code lengths */
+        lengths[num++] = sym;
+        break;
+    }
+  }
+
+  /* build dynamic trees */
+  tinf_build_tree(lt, lengths, 0, hlit);
+  tinf_build_tree(dt, lengths, hlit, hdist);
+}
+
+/* ----------------------------- *
+ * -- block inflate functions -- *
+ * ----------------------------- */
+
+/* given a stream and two trees, inflate a block of data */
+function tinf_inflate_block_data(d, lt, dt) {
+  while (1) {
+    var sym = tinf_decode_symbol(d, lt);
+
+    /* check for end of block */
+    if (sym === 256) {
+      return TINF_OK;
+    }
+
+    if (sym < 256) {
+      d.dest[d.destLen++] = sym;
+    } else {
+      var length, dist, offs;
+      var i;
+
+      sym -= 257;
+
+      /* possibly get more bits from length code */
+      length = tinf_read_bits(d, length_bits[sym], length_base[sym]);
+
+      dist = tinf_decode_symbol(d, dt);
+
+      /* possibly get more bits from distance code */
+      offs = d.destLen - tinf_read_bits(d, dist_bits[dist], dist_base[dist]);
+
+      /* copy match */
+      for (i = offs; i < offs + length; ++i) {
+        d.dest[d.destLen++] = d.dest[i];
+      }
+    }
+  }
+}
+
+/* inflate an uncompressed block of data */
+function tinf_inflate_uncompressed_block(d) {
+  var length, invlength;
+  var i;
+  
+  /* unread from bitbuffer */
+  while (d.bitcount > 8) {
+    d.sourceIndex--;
+    d.bitcount -= 8;
+  }
+
+  /* get length */
+  length = d.source[d.sourceIndex + 1];
+  length = 256 * length + d.source[d.sourceIndex];
+
+  /* get one's complement of length */
+  invlength = d.source[d.sourceIndex + 3];
+  invlength = 256 * invlength + d.source[d.sourceIndex + 2];
+
+  /* check length */
+  if (length !== (~invlength & 0x0000ffff))
+    return TINF_DATA_ERROR;
+
+  d.sourceIndex += 4;
+
+  /* copy block */
+  for (i = length; i; --i)
+    d.dest[d.destLen++] = d.source[d.sourceIndex++];
+
+  /* make sure we start next block on a byte boundary */
+  d.bitcount = 0;
+
+  return TINF_OK;
+}
+
+/* inflate stream from source to dest */
+function tinf_uncompress(source, dest) {
+  var d = new Data(source, dest);
+  var bfinal, btype, res;
+
+  do {
+    /* read final block flag */
+    bfinal = tinf_getbit(d);
+
+    /* read block type (2 bits) */
+    btype = tinf_read_bits(d, 2, 0);
+
+    /* decompress block */
+    switch (btype) {
+      case 0:
+        /* decompress uncompressed block */
+        res = tinf_inflate_uncompressed_block(d);
+        break;
+      case 1:
+        /* decompress block with fixed huffman trees */
+        res = tinf_inflate_block_data(d, sltree, sdtree);
+        break;
+      case 2:
+        /* decompress block with dynamic huffman trees */
+        tinf_decode_trees(d, d.ltree, d.dtree);
+        res = tinf_inflate_block_data(d, d.ltree, d.dtree);
+        break;
+      default:
+        res = TINF_DATA_ERROR;
+    }
+
+    if (res !== TINF_OK)
+      throw new Error('Data error');
+
+  } while (!bfinal);
+
+  if (d.destLen < d.dest.length) {
+    if (typeof d.dest.slice === 'function')
+      return d.dest.slice(0, d.destLen);
+    else
+      return d.dest.subarray(0, d.destLen);
+  }
+  
+  return d.dest;
+}
+
+/* -------------------- *
+ * -- initialization -- *
+ * -------------------- */
+
+/* build fixed huffman trees */
+tinf_build_fixed_trees(sltree, sdtree);
+
+/* build extra bits and base tables */
+tinf_build_bits_base(length_bits, length_base, 4, 3);
+tinf_build_bits_base(dist_bits, dist_base, 2, 1);
+
+/* fix a special case */
+length_bits[28] = 0;
+length_base[28] = 258;
+
+
+var CRC_TABLE=(function(){var t=new Uint32Array(256),n,c,k;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0;}return t;})();
+function crc32(u8){var c=0xffffffff,i;for(i=0;i<u8.length;i++)c=CRC_TABLE[(c^u8[i])&255]^(c>>>8);return(c^0xffffffff)>>>0;}
+function jsGunzip(u8){
+  if(!u8||u8.length<18||u8[0]!==0x1f||u8[1]!==0x8b||u8[2]!==8)throw new Error('Data error');
+  var flg=u8[3],i=10,n=u8.length;
+  if(flg&0xe0)throw new Error('Data error');
+  if(flg&4){if(i+2>n)throw new Error('Data error');var xlen=u8[i]|(u8[i+1]<<8);i+=2+xlen;}
+  if(flg&8){while(i<n&&u8[i])i++;i++;}
+  if(flg&16){while(i<n&&u8[i])i++;i++;}
+  if(flg&2)i+=2;
+  if(i<0||i+8>n)throw new Error('Data error');
+  var want=(u8[n-8]|(u8[n-7]<<8)|(u8[n-6]<<16)|(u8[n-5]<<24))>>>0;
+  var isize=(u8[n-4]|(u8[n-3]<<8)|(u8[n-2]<<16)|(u8[n-1]<<24))>>>0;
+  if(isize>128*1024*1024)throw new Error('Data error');
+  var end=n-8;
+  var src=new Uint8Array(end-i+8);
+  src.set(u8.subarray(i,end));
+  var out=new Uint8Array(isize);
+  var got=tinf_uncompress(src,out);
+  if(got.length!==isize)throw new Error('Data error');
+  if(crc32(got)!==want)throw new Error('Data error');
+  return got;
+}
+
+  function inflateErr(){var e=new Error('inflate');e.name='OperationError';return e;}
+  /* Gunzip only after AES-GCM succeeds. DecompressionStream is native (current Safari/Chrome); jsGunzip covers older Safari.
+     The public "z" marker is not consulted: it sits outside the ciphertext, and this shell's plaintext is always gzip. */
+  async function gunzipBytes(u8){
+    if(typeof DecompressionStream==='function'){
+      try{
+        var ds=new DecompressionStream('gzip');
+        var ab=await new Response(new Blob([u8]).stream().pipeThrough(ds)).arrayBuffer();
+        return new Uint8Array(ab);
+      }catch(x){}
+    }
+    try{return jsGunzip(u8);}catch(x){throw inflateErr();}
+  }
+  async function unpack(key,u8){
+    var pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:u8.subarray(0,12)},key,u8.subarray(12)));
+    return new TextDecoder().decode(await gunzipBytes(pt));
+  }
+  function withInfo(html,offline){
+    var info='<script>window.CRM_BUILD='+JSON.stringify({app:P.app,data:P.data,upd:P.upd||'',offline:!!offline,auth:API}).replace(/</g,'\\u003c')+';'+INFO_JS+'<\/script>';
+    var at=html.lastIndexOf('</body>');return at<0?html+info:html.slice(0,at)+info+html.slice(at);
+  }
+  async function open(keyB64,cachedKey,offline){
+    var key=cachedKey||await crypto.subtle.importKey('raw',b64(keyB64),{name:'AES-GCM'},false,['decrypt']);
+    var html;
+    if(SPLIT){
+      var bb;try{bb=await bins();}catch(x){bb=await bins();}
+      var app=await unpack(key,bb[0]),data=await unpack(key,bb[1]),at=app.indexOf(MARK);
+      if(at<0)throw inflateErr();
+      html=withInfo(app.slice(0,at)+data+app.slice(at+MARK.length),offline);
+      if(!cachedKey){var t0=ls(TK);if(t0)await keyPut(key,jwtExp(t0)||+(ls(XK)||0));}
+      /* signed in now: save the (still encrypted) bytes we already downloaded, so a slow link never fetches them twice */
+      if(ls(TK)&&window.caches&&navigator.serviceWorker){try{await caches.open(OFF_CACHES[0]).then(function(c){return Promise.all([P.app,P.data].map(function(rel,i){
+        return c.put(new URL(rel,location.href).pathname,new Response(bb[i],{headers:{'Content-Type':'application/octet-stream'}}));}));});}catch(x){}}
+    }else{
+    var pt=new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(P.iv)},key,b64(P.ct)));
+    html=new TextDecoder().decode(await gunzipBytes(pt));
+    }
+    /* mobile: drop the keyboard and any focus zoom before the app replaces this page, so iOS does not carry a zoomed
+       viewport into the CRM (pinch zoom stays available afterwards: the app's own viewport tag has no maximum-scale) */
+    try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var vm=$('vpMeta');if(vm)vm.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover');window.scrollTo(0,0);}catch(x){}
+    document.open();document.write(html);document.close();
+  }
+  async function call(method,path,body,tok){
+    var h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;
+    var r=await fetch(API+path,{method:method,headers:h,body:body?JSON.stringify(body):undefined,cache:'no-store',referrerPolicy:'no-referrer'});
+    var j={};try{j=await r.json();}catch(x){}
+    return {status:r.status,j:j};
+  }
+  function signedIn(j){ls(TK,j.token);ls(RK,JSON.stringify(j.rep||{}));if(j.expires_at)ls(XK,String(j.expires_at));else ls(XK,null);}
+  function signedOut(){ls(TK,null);ls(XK,null);ls(RK,null);if(SPLIT)wipeOffline();else keyDrop();}
+  /* views: sign-in, forgot, set password (reset or invite) */
+  function show(v){['vSignin','vForgot','vSet'].forEach(function(id){$(id).hidden=id!==v;});var f=$(v).querySelector('input:not([readonly]):not([type=checkbox])');if(f&&v!=='vSignin')try{f.focus();}catch(x){}}
+  function clean(){try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}}
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'),function(a){a.onclick=function(e){e.preventDefault();clean();show('vSignin');};});
+  $('forgotLink').onclick=function(e){e.preventDefault();$('fEmail').value=$('un').type==='email'?$('un').value.trim():'';$('fOk').hidden=true;$('fErr').textContent='';show('vForgot');};
+
+  var f=$('f'),err=$('err'),go=$('go');
+  /* show / hide password: only flips the input type (the value is never copied, logged or stored); hidden again on submit */
+  function pwShow(on){var i=$('pw'),b=$('pwEye');i.type=on?'text':'password';b.setAttribute('aria-pressed',on?'true':'false');var l=on?'Hide password':'Show password';b.setAttribute('aria-label',l);b.title=l;}
+  $('pwEye').onclick=function(){var on=$('pw').type==='password',i=$('pw'),s=i.selectionStart,e=i.selectionEnd;pwShow(on);try{i.focus();if(s!=null)i.setSelectionRange(s,e);}catch(x){}};
+  function busy(b,t){go.disabled=b;go.textContent=t||(b?'Signing in…':'Sign in');}
+  f.addEventListener('submit',async function(e){
+    e.preventDefault();err.textContent='';busy(true);pwShow(false);
+    try{
+      var u=$('un').value.trim().toLowerCase(),p=$('pw').value;
+      var r=await call('POST','/auth/login',{email:u,password:p,remember:$('rem').checked});
+      if(r.status===200&&r.j.token&&r.j.page_key){
+        signedIn(r.j);busy(true,'Opening…');await open(r.j.page_key);return;
+      }
+      err.textContent=r.status===401?'Wrong email or password.':r.status===429?(r.j.error||'Too many attempts — wait a few minutes.'):'Sign-in failed ('+(r.j.error||r.status)+').';
+    }catch(ex){err.textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
+    busy(false);
+  });
+  $('legacy').onchange=function(){var input=$('un'),legacy=this.checked;input.type=legacy?'text':'email';input.name=legacy?'username':'email';input.placeholder=legacy?'Legacy username':'you@example.com';input.autocomplete=legacy?'username':'email';input.required=true;};
+
+  /* Forgot password: the same neutral message whatever the server knows about the email */
+  var NEUTRAL='If that email has an account, a reset link is on its way. Check your inbox (and spam) in a few minutes.';
+  $('ff').addEventListener('submit',async function(e){
+    e.preventDefault();var b=$('fGo'),em=$('fEmail').value.trim().toLowerCase();$('fErr').textContent='';$('fOk').hidden=true;if(!em)return;
+    b.disabled=true;b.textContent='Sending…';
+    try{var r=await call('POST','/auth/request-reset',{email:em});
+      if(r.status>=500)throw new Error('server');
+      $('fOk').textContent=NEUTRAL;$('fOk').hidden=false;b.textContent='Send again';
+    }catch(ex){$('fErr').textContent='Could not reach the sign-in server. Check your connection and try again.';b.textContent='Send reset link';}
+    b.disabled=false;
+  });
+
+  /* Reset / invite links: #reset?token=… or #invite?token=… — read once, then wipe it from the URL and history */
+  var mode=null,linkToken=null;
+  (function(){var m=/^#(reset|invite)\?(?:.*&)?token=([A-Za-z0-9_-]{20,128})/.exec(location.hash||'');if(m){mode=m[1];linkToken=m[2];}if(/^#(reset|invite|forgot)\b/.test(location.hash||''))clean();if(!m&&/^#forgot\b/.test(location.hash||''))mode='forgot';})();
+  $('sShow').onchange=function(){var t=this.checked?'text':'password';$('sPw').type=t;$('sPw2').type=t;};
+  function setDone(msg,back){$('sOk').textContent=msg;$('sOk').hidden=false;Array.prototype.forEach.call($('sf').querySelectorAll('input,button,label,.row'),function(x){if(x.id!=='sOk')x.hidden=true;});$('sErr').textContent='';}
+  function linkDead(msg){$('sErr').textContent=msg;$('sGo').disabled=true;$('sPw').disabled=true;$('sPw2').disabled=true;}
+  $('sf').addEventListener('submit',async function(e){
+    e.preventDefault();var p=$('sPw').value,p2=$('sPw2').value,b=$('sGo');$('sErr').textContent='';
+    if(p.length<10){$('sErr').textContent='Use at least 10 characters.';return;}
+    if(p!==p2){$('sErr').textContent='The two passwords don’t match.';return;}
+    b.disabled=true;b.textContent='Saving…';
+    try{
+      if(mode==='reset'){
+        var r=await call('POST','/auth/reset',{token:linkToken,password:p});
+        if(r.status===200){ls(TK,null);ls(XK,null);linkToken=null;setDone('Password updated. You’ve been signed out everywhere — sign in with your new password.');return;}
+        if(r.status===410||r.j.code==='invalid'){linkDead(r.j.error||'This reset link is no longer valid. Ask for a new one.');b.textContent='Save password';return;}
+        $('sErr').textContent=r.j.error||('Could not save ('+r.status+').');
+      }else{
+        var r2=await call('POST','/auth/invite/accept',{token:linkToken,password:p,remember:$('sRem').checked});
+        if(r2.status===200&&r2.j.token){linkToken=null;signedIn(r2.j);b.textContent='Opening…';if(r2.j.page_key){await open(r2.j.page_key);return;}setDone('Password set. Your account is ready — sign in to continue.');return;}
+        if(r2.status===410||r2.j.code==='invalid'){linkDead(r2.j.error||'This invite link is no longer valid. Ask your admin to resend it.');b.textContent='Set password & sign in';return;}
+        $('sErr').textContent=r2.j.error||('Could not save ('+r2.status+').');
+      }
+    }catch(ex){$('sErr').textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
+    b.disabled=false;b.textContent=mode==='invite'?'Set password & sign in':'Save password';
+  });
+  if(mode==='forgot'){show('vForgot');return;}
+  if(mode==='reset'){show('vSet');return;}
+  if(mode==='invite'){
+    $('sTitle').textContent='Set your password';$('sSub').textContent='Welcome to Indulge CRM. Choose a password (at least 10 characters) to finish setting up your account.';
+    $('sEmailWrap').hidden=false;$('sRemRow').hidden=false;$('sGo').textContent='Set password & sign in';show('vSet');
+    $('sGo').disabled=true;
+    call('POST','/auth/invite/info',{token:linkToken}).then(function(r){
+      if(r.status===200){$('sEmail').value=r.j.email||'';if(r.j.name)$('sSub').textContent='Welcome to Indulge CRM, '+String(r.j.name).split(/\s+/)[0]+'. Choose a password (at least 10 characters) to finish setting up your account.';$('sGo').disabled=false;}
+      else linkDead(r.j.error||'This invite link is no longer valid. Ask your admin to resend it.');
+    }).catch(function(){$('sErr').textContent='Could not reach the sign-in server. Check your connection and try again.';$('sGo').disabled=false;});
+    return;
+  }
+  /* remembered session: re-verify with the Worker on every load.
+     Oct 31 2026 (stay signed in): the Worker slides the session — a renewed token comes back here and is stored, so "Keep me
+     signed in" means 14 days since you last opened the CRM on this device (12 hours when unchecked). A slow or failed check
+     (offline, Worker hiccup, rate limit) is retried instead of dropping you on the sign-in form; only a 401 signs you out. */
+  function jwtExp(t){try{var p=JSON.parse(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')));return +p.exp||0;}catch(x){return 0;}}
+  function wait(ms){return new Promise(function(r){setTimeout(r,ms);});}
+  (async function(){
+    var t=ls(TK);
+    if(!t)return;
+    var x=jwtExp(t)||+(ls(XK)||0);
+    if(x&&x*1000<Date.now()){signedOut();err.textContent='Your session ended — please sign in again.';return;}
+    busy(true,'Opening…');
+    /* Saved copy (split publish): give the sign-in check QUICK_MS. 200 → open with the fresh key; 401 → signed out as
+       before; slow, offline or a server error → open the saved copy now, and the page re-checks in the background
+       (a late 401 still signs you out and wipes the copy). */
+    var rec=SPLIT?await keyGet():null;
+    if(rec&&rec.k&&!(rec.exp&&rec.exp*1000<Date.now())){
+      var q=await Promise.race([call('GET','/auth/page-key',null,t).then(function(r){return {r:r};},function(){return {err:1};}),wait(QUICK_MS).then(function(){return {slow:1};})]);
+      if(q.r&&q.r.status===401){if(ls(TK)===t)signedOut();err.textContent='Your session ended — please sign in again.';busy(false);return;}
+      try{
+        if(q.r&&q.r.status===200&&q.r.j.page_key){
+          if(q.r.j.token&&ls(TK)===t){ls(TK,q.r.j.token);}
+          if(q.r.j.expires_at)ls(XK,String(q.r.j.expires_at));
+          if(q.r.j.rep)ls(RK,JSON.stringify(q.r.j.rep));
+          await open(q.r.j.page_key);return;
+        }
+        await open(null,rec.k,true);return;
+      }catch(ex){keyDrop();BINS=null;}
+    }
+    var delays=[0,1500,4000,10000],last='';
+    for(var i=0;i<delays.length;i++){
+      if(delays[i]){busy(true,'Reconnecting…');await wait(delays[i]);}
+      if(ls(TK)!==t){t=ls(TK);if(!t){busy(false);return;}}
+      try{
+        var r=await call('GET','/auth/page-key',null,t);
+        if(r.status===200&&r.j.page_key){
+          if(r.j.token&&ls(TK)===t){ls(TK,r.j.token);}
+          if(r.j.expires_at)ls(XK,String(r.j.expires_at));
+          if(r.j.rep)ls(RK,JSON.stringify(r.j.rep));
+          await open(r.j.page_key);return;
+        }
+        if(r.status===401){if(ls(TK)===t)signedOut();err.textContent='Your session ended — please sign in again.';busy(false);return;}
+        last='Sign-in check failed ('+(r.j.error||r.status)+').';
+      }catch(ex){
+        if(ex&&ex.name==='OperationError'){err.textContent='This page could not be decrypted — reload to get the latest version.';busy(false);return;}
+        last='Could not reach the sign-in server. Check your connection and try again.';
+      }
+    }
+    err.textContent=last+' You are still signed in on this device — reload to try again, or sign in below.';
+    busy(false);
+  })();
+})();
+</script>
+</body></html>
