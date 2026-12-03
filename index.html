@@ -99,7 +99,7 @@ button.pweye svg{width:20px;height:20px;pointer-events:none}
   <a href="#" class="back" data-back>Back to sign in</a>
   </section>
 </div>
-<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-44b06981b0494169a4c6df83.bin","data":"c/data-125aefda168174fe667197f9.bin","as":1279934,"ds":1943883,"upd":"2026-12-02T23:43:07Z"}</script>
+<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-44b06981b0494169a4c6df83.bin","data":"c/data-ea7dd421e7da903dea58cc03.bin","as":1279934,"ds":1943879,"upd":"2026-12-03T00:35:16Z"}</script>
 <script>
 (function(){
   var P=JSON.parse(document.getElementById('payload').textContent);
@@ -119,7 +119,21 @@ button.pweye svg{width:20px;height:20px;pointer-events:none}
   function keyPut(ck,exp){return idb().then(function(db){return new Promise(function(res){var tx=db.transaction('k','readwrite');tx.objectStore('k').put({k:ck,exp:exp||0,at:Date.now()},'page');tx.oncomplete=function(){res(true);db.close();};tx.onerror=function(){res(false);db.close();};});}).catch(function(){return false;});}
   function keyDrop(){try{indexedDB.deleteDatabase(OFF_DB);}catch(x){}}
   /* signed out: '?s=0' tells sw.js not to save the files (they are saved only once someone is signed in) */
-  function fetchBin(u){return fetch(ls(TK)?u:u+'?s=0').then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(b){return new Uint8Array(b);});}
+  /* Dec 2 2026 (stale sign-in page): a page opened before newer publishes (or a saved copy of it) points at encrypted files
+     that may since have been removed. github.io answers 404; pages.dev answers 200 with its index.html instead of the file.
+     Both mean "this page is out of date", not "no connection": the sign-in handlers then show that and do ONE ?crm_fresh
+     reload (same sessionStorage guard as the app's crmHandoffReload, 60 s, so it cannot loop). A fetch that rejects
+     (offline, DNS, reset) still shows the network message. Encrypted files start with a random IV, never with '<!doctype'/'<html'. */
+  function staleErr(){var e=new Error('stale');e.name='StaleBin';return e;}
+  function htmlBody(u8){var s='';for(var i=0;i<u8.length&&s.length<16;i++){var c=u8[i];if(s||!(c===32||c===9||c===10||c===13||c===0xEF||c===0xBB||c===0xBF))s+=String.fromCharCode(c);}
+    s=s.toLowerCase();return s.indexOf('<!doctype')===0||s.indexOf('<html')===0;}
+  function fetchBin(u){return fetch(ls(TK)?u:u+'?s=0').then(function(r){if(r.status===404||r.status===410)throw staleErr();if(!r.ok)throw new Error('HTTP '+r.status);return r.arrayBuffer();}).then(function(b){var u8=new Uint8Array(b);if(htmlBody(u8))throw staleErr();return u8;});}
+  function isStale(ex){return !!(ex&&ex.name==='StaleBin');}
+  function staleReload(el){var k='crmHandoffReload',n=Date.now(),go=false;
+    try{var l=+(sessionStorage.getItem(k)||0);if(!(n-l<60000)){sessionStorage.setItem(k,String(n));go=true;}}catch(x){}
+    if(el)el.textContent=go?'This page is out of date. Reloading to get the latest version…':'This page is out of date. Reload the page to get the latest version.';
+    if(go)try{location.replace(location.pathname+'?crm_fresh='+n+location.hash);}catch(x){}
+    return go;}
   var BINS=null;
   function bins(){if(!BINS){BINS=Promise.all([fetchBin(P.app),fetchBin(P.data)]);BINS.catch(function(){BINS=null;});}return BINS;}
   if(SPLIT){
@@ -614,7 +628,7 @@ function jsGunzip(u8){
         signedIn(r.j);busy(true,'Opening…');await open(r.j.page_key);return;
       }
       err.textContent=r.status===401?'Wrong email or password.':r.status===429?(r.j.error||'Too many attempts — wait a few minutes.'):'Sign-in failed ('+(r.j.error||r.status)+').';
-    }catch(ex){err.textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
+    }catch(ex){if(isStale(ex)){if(staleReload(err))return;}else err.textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
     busy(false);
   });
   $('legacy').onchange=function(){var input=$('un'),legacy=this.checked;input.type=legacy?'text':'email';input.name=legacy?'username':'email';input.placeholder=legacy?'Legacy username':'you@example.com';input.autocomplete=legacy?'username':'email';input.required=true;};
@@ -654,7 +668,7 @@ function jsGunzip(u8){
         if(r2.status===410||r2.j.code==='invalid'){linkDead(r2.j.error||'This invite link is no longer valid. Ask your admin to resend it.');b.textContent='Set password & sign in';return;}
         $('sErr').textContent=r2.j.error||('Could not save ('+r2.status+').');
       }
-    }catch(ex){$('sErr').textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
+    }catch(ex){if(isStale(ex)){if(staleReload($('sErr')))return;}else $('sErr').textContent=(ex&&ex.name==='OperationError')?'This page could not be decrypted — reload to get the latest version.':'Could not reach the sign-in server. Check your connection and try again.';}
     b.disabled=false;b.textContent=mode==='invite'?'Set password & sign in':'Save password';
   });
   if(mode==='forgot'){show('vForgot');return;}
@@ -696,7 +710,7 @@ function jsGunzip(u8){
           await open(q.r.j.page_key);return;
         }
         await open(null,rec.k,true);return;
-      }catch(ex){keyDrop();BINS=null;}
+      }catch(ex){if(isStale(ex)){staleReload(err);busy(false);return;}keyDrop();BINS=null;}
     }
     var delays=[0,1500,4000,10000],last='';
     for(var i=0;i<delays.length;i++){
@@ -713,6 +727,7 @@ function jsGunzip(u8){
         if(r.status===401){if(ls(TK)===t)signedOut();err.textContent='Your session ended — please sign in again.';busy(false);return;}
         last='Sign-in check failed ('+(r.j.error||r.status)+').';
       }catch(ex){
+        if(isStale(ex)){staleReload(err);busy(false);return;}
         if(ex&&ex.name==='OperationError'){err.textContent='This page could not be decrypted — reload to get the latest version.';busy(false);return;}
         last='Could not reach the sign-in server. Check your connection and try again.';
       }
