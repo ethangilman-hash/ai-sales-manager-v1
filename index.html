@@ -99,7 +99,7 @@ button.pweye svg{width:20px;height:20px;pointer-events:none}
   <a href="#" class="back" data-back>Back to sign in</a>
   </section>
 </div>
-<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-44b06981b0494169a4c6df83.bin","data":"c/data-ea7dd421e7da903dea58cc03.bin","as":1279934,"ds":1943879,"upd":"2026-12-03T00:35:16Z"}</script>
+<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-9e0c51fa13ae26177d94732d.bin","data":"c/data-567acb631526f264fa60e192.bin","as":1287431,"ds":1943883,"upd":"2026-12-03T04:25:07Z"}</script>
 <script>
 (function(){
   var P=JSON.parse(document.getElementById('payload').textContent);
@@ -579,14 +579,26 @@ function jsGunzip(u8){
     var info='<script>window.CRM_BUILD='+JSON.stringify({app:P.app,data:P.data,upd:P.upd||'',offline:!!offline,auth:API}).replace(/</g,'\\u003c')+';'+INFO_JS+'<\/script>';
     var at=html.lastIndexOf('</body>');return at<0?html+info:html.slice(0,at)+info+html.slice(at);
   }
+  /* the app supports the handoff only if it carries the reader's own sentinel, not merely the global's name */
+  var HANDOFF='__CRM_PAYLOAD_HANDOFF',HANDOFF_V1='/*CRM_HANDOFF_V1*/';
+  function tick(){return new Promise(function(r){setTimeout(r,0);});}
+  /* current browsers keep window properties across document.open(); check it on a throwaway frame before relying on it */
+  function openKeepsWindow(){try{var f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);
+    var w=f.contentWindow,d=f.contentDocument,o={};w.__crmKeep=o;d.open();d.write('<p></p>');d.close();var ok=w.__crmKeep===o;f.remove();return ok;}catch(x){return false;}}
   async function open(keyB64,cachedKey,offline){
     var key=cachedKey||await crypto.subtle.importKey('raw',b64(keyB64),{name:'AES-GCM'},false,['decrypt']);
-    var html;
+    var html,pobj=null,spliced=null;
     if(SPLIT){
       var bb;try{bb=await bins();}catch(x){bb=await bins();}
       var app=await unpack(key,bb[0]),data=await unpack(key,bb[1]),at=app.indexOf(MARK);
       if(at<0)throw inflateErr();
-      html=withInfo(app.slice(0,at)+data+app.slice(at+MARK.length),offline);
+      /* Dec 2 2026 (speed only): an app that knows HANDOFF gets the data already parsed, in its own task, instead of
+         16 MB of JSON spliced into the HTML that the parser must tokenize and the app must re-read and parse in one
+         long task. Same JSON text, same object. An older app (no HANDOFF_V1 sentinel in it), a parse error, or a browser whose
+         document.open drops window properties gets the spliced page exactly as before. */
+      if(app.indexOf(HANDOFF_V1)>=0){await tick();try{pobj=JSON.parse(data);}catch(x){pobj=null;}await tick();}
+      html=withInfo(pobj?app:app.slice(0,at)+data+app.slice(at+MARK.length),offline);
+      if(pobj)spliced=function(){var k=html.indexOf(MARK);return html.slice(0,k)+data+html.slice(k+MARK.length);};
       if(!cachedKey){var t0=ls(TK);if(t0)await keyPut(key,jwtExp(t0)||+(ls(XK)||0));}
       /* signed in now: save the (still encrypted) bytes we already downloaded, so a slow link never fetches them twice */
       if(ls(TK)&&window.caches&&navigator.serviceWorker){try{await caches.open(OFF_CACHES[0]).then(function(c){return Promise.all([P.app,P.data].map(function(rel,i){
@@ -598,6 +610,7 @@ function jsGunzip(u8){
     /* mobile: drop the keyboard and any focus zoom before the app replaces this page, so iOS does not carry a zoomed
        viewport into the CRM (pinch zoom stays available afterwards: the app's own viewport tag has no maximum-scale) */
     try{if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();var vm=$('vpMeta');if(vm)vm.setAttribute('content','width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover');window.scrollTo(0,0);}catch(x){}
+    if(pobj&&!openKeepsWindow())html=spliced();else if(pobj)window[HANDOFF]={v:1,p:pobj};
     document.open();document.write(html);document.close();
   }
   async function call(method,path,body,tok){
