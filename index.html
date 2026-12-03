@@ -99,7 +99,7 @@ button.pweye svg{width:20px;height:20px;pointer-events:none}
   <a href="#" class="back" data-back>Back to sign in</a>
   </section>
 </div>
-<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-9e0c51fa13ae26177d94732d.bin","data":"c/data-2f27a6953be8a76e8b03ef00.bin","as":1287431,"ds":1944441,"upd":"2026-12-03T19:50:27Z"}</script>
+<script id="payload" type="application/json">{"v":3,"alg":"AES-256-GCM","z":"gzip","split":1,"app":"c/app-9e0c51fa13ae26177d94732d.bin","data":"c/data-85123ec39cf12205d2904286.bin","as":1287431,"ds":1944446,"upd":"2026-12-03T20:15:06Z"}</script>
 <script>
 (function(){
   var P=JSON.parse(document.getElementById('payload').textContent);
@@ -139,7 +139,9 @@ button.pweye svg{width:20px;height:20px;pointer-events:none}
   if(SPLIT){
     try{if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});}catch(x){}
     /* signed out on this device: nothing of the last session stays (key + saved files), then fetch the public encrypted files */
-    (ls(TK)?Promise.resolve():wipeOffline()).then(function(){bins().catch(function(){});});
+    /* the files start downloading now; if they are already gone (stale page), say so and do the guarded reload at once
+       instead of after a sign-in (a real network failure stays silent here and is reported when someone signs in) */
+    (ls(TK)?Promise.resolve():wipeOffline()).then(function(){bins().catch(function(ex){if(isStale(ex))staleReload($('err'));});});
   }
   function $(id){return document.getElementById(id);}
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v);}catch(x){return null;}}
