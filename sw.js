@@ -1,7 +1,7 @@
 /* Indulge CRM service worker (Nov 27 2026, slow connections). Published next to index.html by encrypt_page.py --split-pages.
    It only touches this site's own files and cannot decrypt anything:
    - c/app-*.bin, c/data-*.bin: encrypted, content-named files that never change -> saved copy first, else network.
-   - the page itself (index): saved copy first, refreshed in the background; ?crm_fresh=... -> network, then saved.
+   - the page itself (index): network first, saved copy when offline; ?crm_fresh=... -> network, then saved.
    - everything else (crm-sync Worker API, icons, other query strings): straight to the network.
    KILL=true (written when publishing falls back to the single-file page) deletes the saved copies and unregisters. */
 var KILL=false,FILES='crm-files-v1',SHELL='crm-shell-v1';
@@ -31,8 +31,16 @@ self.addEventListener('fetch',function(e){
     return;
   }
   if(u.search)return;
-  e.respondWith(caches.open(SHELL).then(function(c){return c.match(key).then(function(hit){
-    var net=fetch(req).then(function(r){if(r.ok&&r.status===200&&r.type==='basic')return c.put(key,r.clone()).then(function(){return r;});return r;});
-    if(hit){e.waitUntil(net.catch(function(){}));return hit;}
-    return net;});}));
+  e.respondWith(fetch(req,{cache:'no-store'}).then(function(r){
+    if(r.ok&&r.status===200&&r.type==='basic'){
+      var cl=r.clone();
+      e.waitUntil(caches.open(SHELL).then(function(c){return c.put(key,cl);}));
+    }
+    return r;
+  },function(err){
+    return caches.open(SHELL).then(function(c){return c.match(key);}).then(function(hit){
+      if(hit)return hit;
+      throw err;
+    });
+  }));
 });
