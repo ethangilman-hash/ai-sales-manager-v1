@@ -44,3 +44,33 @@ self.addEventListener('fetch',function(e){
     });
   }));
 });
+
+/* Notifications contain only generic copy. Opening the app uses its usual sign-in. */
+self.addEventListener('push',function(e){
+  var payload;
+  try{payload=e.data && e.data.json();}catch(ignore){}
+  function field(name,fallback){
+    var value=payload && payload[name];
+    return typeof value==='string' && value.trim() ? value : fallback;
+  }
+  e.waitUntil(self.registration.showNotification(field('title','Indulge CRM'),{
+    body:field('body','Open Indulge CRM to see your alert.'),
+    icon:'icon-192.png',badge:'icon-192.png',tag:field('tag','indulge-crm'),
+    data:{url:field('url','./')}
+  }));
+});
+
+self.addEventListener('notificationclick',function(e){
+  e.notification.close();
+  var scope=self.registration.scope, data=e.notification.data, target=scope;
+  try{
+    var url=new URL(data && data.url || './',scope);
+    if(url.href.indexOf(scope)===0)target=url.href;
+  }catch(ignore){}
+  e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(function(windows){
+    for(var i=0;i<windows.length;i++){
+      if(windows[i].url.indexOf(scope)===0)return windows[i].focus();
+    }
+    return self.clients.openWindow(target);
+  }));
+});
